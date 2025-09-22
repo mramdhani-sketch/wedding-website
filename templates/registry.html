@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Kado - John & Jane</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('index') }}">&larr; Kembali ke Undangan</a>
+        <h1 class="registry-title">Wedding Gift Registry</h1>
+        <p class="registry-subtitle">Kehadiran Anda adalah hadiah terindah. Namun, jika Anda ingin memberikan tanda kasih, kami telah menyiapkan daftar keinginan di bawah ini untuk menghindari kado yang serupa.</p>
+
+        <div class="gift-grid">
+            {% for gift in gifts %}
+            <div class="gift-card {% if gift.is_claimed %}claimed{% endif %}">
+                <img src="{{ gift.image_url }}" alt="{{ gift.name }}">
+                <h3>{{ gift.name }}</h3>
+                <p>{{ gift.description }}</p>
+
+                {% if gift.is_claimed %}
+                    <div class="claimed-tag">
+                        Telah Dipilih oleh: <strong>{{ gift.claimer_name }}</strong>
+                    </div>
+                {% else %}
+                    <form action="{{ url_for('claim_gift', gift_id=gift.id) }}" method="post">
+                        <input type="text" name="claimer_name" placeholder="Masukkan nama Anda" required>
+                        <button type="submit">Pilih Kado Ini</button>
+                    </form>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
